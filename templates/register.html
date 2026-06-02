@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            padding:20px;
+        }
+
+        .container{
+            background:#fff;
+            width:100%;
+            max-width:700px;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:20px;
+            color:#333;
+        }
+
+        h2{
+            margin-top:25px;
+            margin-bottom:15px;
+            color:#4facfe;
+            border-bottom:2px solid #4facfe;
+            padding-bottom:5px;
+        }
+
+        .form-group{
+            margin-bottom:15px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:5px;
+            font-weight:bold;
+            color:#444;
+        }
+
+        input,
+        select{
+            width:100%;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            outline:none;
+            transition:0.3s;
+        }
+
+        input:focus,
+        select:focus{
+            border-color:#4facfe;
+            box-shadow:0 0 5px rgba(79,172,254,0.5);
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#4facfe;
+            border:none;
+            color:white;
+            font-size:16px;
+            border-radius:8px;
+            cursor:pointer;
+            transition:0.3s;
+            margin-top:10px;
+        }
+
+        button:hover{
+            background:#008cdd;
+        }
+
+        .login-link{
+            text-align:center;
+            margin-top:15px;
+        }
+
+        .login-link a{
+            color:#4facfe;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .message{
+            background:#eaf7ff;
+            color:#0077b6;
+            padding:10px;
+            border-radius:6px;
+            margin-bottom:15px;
+        }
+
+        @media(max-width:600px){
+            .container{
+                padding:20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Register</h1>
+
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" name="username" id="username" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password_confirm">Confirm Password</label>
+            <input type="password" name="password_confirm" id="password_confirm" required>
+        </div>
+
+        <div class="form-group">
+            <label for="role">Role</label>
+            <select name="role" id="role" required>
+                <option value="">Select Role</option>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+
+        <h2>Teacher Details</h2>
+
+        <div class="form-group">
+            <label for="qualification">Qualification</label>
+            <input type="text" name="qualification" id="qualification">
+        </div>
+
+        <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" name="subject" id="subject">
+        </div>
+
+        <div class="form-group">
+            <label for="experience">Experience</label>
+            <input type="number" name="experience" id="experience">
+        </div>
+
+        <h2>Student Details</h2>
+
+        <div class="form-group">
+            <label for="course">Course</label>
+            <input type="text" name="course" id="course">
+        </div>
+
+        <div class="form-group">
+            <label for="roll_number">Roll Number</label>
+            <input type="text" name="roll_number" id="roll_number">
+        </div>
+
+        <div class="form-group">
+            <label for="semester">Semester</label>
+            <input type="number" name="semester" id="semester">
+        </div>
+
+        {{ form.as_p }}
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <div class="login-link">
+        <a href="{% url 'login' %}">
+            Already have an account? Login
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
